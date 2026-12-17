@@ -1,0 +1,46 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Prodcuts";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Welcome to Products Page</h1>
+</div>
+
+<form asp-controller="Products" asp-action="Index" method="get">
+    <input type="search" name="productName" id="productName" placeholder="Search Product">
+    <input type="checkbox" name="category" id="categoryA" value="Category A">
+    <label for="categoryA">Category A</label>
+
+    <input type="checkbox" name="category" id="categoryB" value="Category B">
+    <label for="categoryB">Category B</label>
+
+    <input type="checkbox" name="category" id="categoryC" value="Category C">
+    <label for="categoryC">Category C</label>
+    @* <input type="checkbox" name="category" id="categoryA"> *@
+    <button>Search</button>
+</form>
+<div class="container py-5">
+    <div class="row g-4">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><a asp-area="" asp-action="Details" asp-route-id="@product.Id">@product.Name</a></h5>
+                        <p class="card-text">Description: @product.Description</p>
+                        <p class="card-text">Price: @product.Price</p>
+                        <p class="card-text">Category: @product.Category</p>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (!Model.Any())
+        {
+            <p>No products found.</p>
+        }
+    </div>
+</div>
+
+
+
